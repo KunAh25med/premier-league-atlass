@@ -90,6 +90,99 @@ footer{margin-top:40px;padding:26px 16px 40px;text-align:center;color:var(--mut)
 .atlas-orbit-row{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:center;margin-top:16px}.atlas-orbit-wrap{max-width:300px;width:100%;margin:auto}.atlas-orbit-wrap svg{width:100%;display:block}.atlas-focus{border-inline-start:3px solid var(--acc);padding:8px 16px;min-height:140px}.atlas-focus h4{font:700 24px/1.1 "Iowan Old Style",Georgia,serif;margin:0 0 8px}.atlas-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.atlas-metric{padding:10px 12px;border:1px solid var(--line);border-radius:13px}.atlas-metric b{display:block;font:700 21px/1.1 "Iowan Old Style",Georgia,serif}.atlas-metric span{display:block;font-size:11px;color:var(--mut);margin-top:4px}.atlas-footnote{font-size:12px;line-height:1.55;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .atlas-scbi-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:16px;align-items:start}.atlas-fingerprint-panel{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg)}.atlas-club-select label{font-size:12px;color:var(--mut);display:block;margin-bottom:5px}.atlas-club-select select{margin:0}.atlas-fingerprint-panel>svg{width:min(100%,320px);display:block;margin:8px auto}.atlas-compare{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.atlas-compare button{font-size:12px}.atlas-focus .atlas-score{font:700 34px/1 "Iowan Old Style",Georgia,serif;color:var(--acc)}.atlas-focus .atlas-score small{font:500 11px system-ui;color:var(--mut)}
 .atlas-map-shell .map-label{font:11px system-ui;fill:#f6eefa;paint-order:stroke;stroke:#1b0020;stroke-width:3px;stroke-linejoin:round}.atlas-map-shell .map-caption{font:10px system-ui;fill:#b99fc4;letter-spacing:2px}.atlas-map-shell .map-route{fill:none;stroke:#00ff85;stroke-width:1.7;stroke-opacity:.45}.atlas-map-shell .map-land{fill:#35153d;stroke:#a27aad;stroke-opacity:.45;stroke-width:2}.atlas-map-shell .map-grid{stroke:#fff;stroke-opacity:.07;stroke-dasharray:3 8}.atlas-map-shell .map-point{cursor:pointer;stroke:#1b0020;stroke-width:2}.atlas-map-shell .map-point.selected{stroke:#fff;stroke-width:3}.atlas-orbit-segment{cursor:pointer;fill:none;stroke-width:11;stroke-linecap:round;opacity:.8}.atlas-orbit-segment.selected{stroke-width:16;opacity:1}.atlas-orbit-label{font:10px system-ui;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}.atlas-radar-label{font:10px system-ui;fill:var(--mut);text-anchor:middle}.atlas-compare button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* SCBI — editorial burden lab: ranking, club fingerprint and weight sensitivity */
+.scbi-shell{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(14px,2.4vw,25px);box-shadow:var(--shadow);overflow:hidden}
+.scbi-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}
+.scbi-kicker,.scbi-eyebrow{display:block;font-size:9px;letter-spacing:.16em;font-weight:850;color:var(--acc)}
+.scbi-title{font:700 clamp(26px,3.4vw,40px)/1.04 Georgia,"Iowan Old Style",serif;margin:6px 0}
+.scbi-lede{max-width:760px;color:var(--mut);margin:0;font-size:14px}
+.scbi-league-stamp{min-width:120px;text-align:center;border:1px solid var(--line);border-radius:17px;padding:10px 13px;background:var(--bg)}
+.scbi-league-stamp span,.scbi-league-stamp small{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--mut)}
+.scbi-league-stamp b{display:block;font:700 34px/1.05 Georgia,serif;color:var(--acc);margin:4px 0}
+.scbi-signal{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 17px;border-radius:19px;background:radial-gradient(420px 160px at 92% 0%,rgba(0,255,133,.16),transparent 65%),linear-gradient(115deg,#210025,#390340 70%,#240028);color:#f8effa;border:1px solid rgba(255,255,255,.12);margin:18px 0}
+.scbi-signal-mark{width:48px;height:48px;border-radius:15px;background:rgba(233,0,82,.22);border:1px solid rgba(233,0,82,.55);display:grid;place-items:center;position:relative;font:800 11px system-ui;letter-spacing:.08em;color:#fff}
+.scbi-signal-mark b{position:absolute;top:-6px;inset-inline-end:-6px;background:#00d982;color:#14001a;border:2px solid #2d0033;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px}
+.scbi-signal-copy p{margin:4px 0 0;color:rgba(255,255,255,.94);font-size:14px;line-height:1.5}
+.scbi-signal .scbi-eyebrow{color:#00ff9a}
+.scbi-signal-side{border-inline-start:1px solid rgba(255,255,255,.2);padding-inline-start:17px;min-width:105px;text-align:end}
+.scbi-signal-side span,.scbi-signal-side small{display:block;color:rgba(255,255,255,.64);font-size:9px;letter-spacing:.12em;font-weight:800}
+.scbi-signal-side b{display:block;color:#00ff94;font:700 26px/1.1 Georgia,serif;margin:3px 0}
+.scbi-toolbar{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:18px 0}
+.scbi-club-pick{min-width:190px;max-width:280px;flex:1}
+.scbi-club-pick label,.scbi-lenses>span{display:block;color:var(--mut);font-size:9px;font-weight:850;letter-spacing:.13em;margin-bottom:6px}
+.scbi-club-pick select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:7px 11px;font:inherit}
+.scbi-lens-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.scbi-lens-buttons button{padding:7px 11px;font-size:11px;font-weight:750;border-radius:999px;background:var(--bg)}
+.scbi-lens-buttons button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px rgba(56,0,60,.16)}
+.scbi-main-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:15px;align-items:start}
+.scbi-left-stack,.scbi-right-stack{display:grid;gap:15px;min-width:0}
+.scbi-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:14px;min-width:0}
+.scbi-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:11px}
+.scbi-card-head h4{font:700 19px/1.15 Georgia,"Iowan Old Style",serif;margin:4px 0}
+.scbi-card-head p{margin:0;color:var(--mut);font-size:11px;line-height:1.45;max-width:520px}
+.scbi-map-card{background:var(--card)}
+.scbi-map-scale{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mut);font-size:8px;font-weight:850;letter-spacing:.08em;margin-top:4px}
+.scbi-map-scale i{width:52px;height:7px;border-radius:99px;background:linear-gradient(90deg,#00c77d,#9a67a9,#e90052)}
+.scbi-map-shell{border-radius:15px}
+.scbi-map-shell svg{min-height:290px}
+.scbi-map-shell .map-point{fill:#f9eefa;stroke:#28002d;stroke-width:2.2}
+.scbi-map-shell .map-point.selected{fill:#00ff85;stroke:#fff;stroke-width:3}
+.scbi-map-shell .map-label{font-size:10px}
+.scbi-map-note{margin-inline-start:auto;opacity:.7;font-size:9px}
+.scbi-rank-key{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:9px;font-weight:800;white-space:nowrap}
+.scbi-rank-key i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.scbi-ranking{display:grid;gap:5px;max-height:510px;overflow:auto;padding-inline-end:4px;scrollbar-width:thin}
+.scbi-rank-row{display:grid;grid-template-columns:25px minmax(82px,.8fr) minmax(70px,1.1fr) 42px;gap:8px;align-items:center;width:100%;border:1px solid transparent;border-radius:11px;padding:7px 8px;background:transparent;text-align:start;cursor:pointer;min-width:0}
+.scbi-rank-row:hover{background:var(--card);border-color:var(--line)}
+.scbi-rank-row[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 9%,var(--card));border-color:var(--acc)}
+.scbi-rank-no{font:800 11px Georgia,serif;color:var(--mut);text-align:center}
+.scbi-rank-club{font-size:11px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scbi-rank-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;position:relative}
+.scbi-rank-bar i{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#00c77d 0%,#9d63a6 55%,#e90052 100%)}
+.scbi-rank-value{font:750 12px Georgia,serif;text-align:end;font-variant-numeric:tabular-nums}
+.scbi-score-card{border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:15px;background:radial-gradient(300px 170px at 90% 0%,rgba(0,255,133,.14),transparent 67%),linear-gradient(135deg,#210025,#39033e 68%,#25002a);color:#fff;overflow:hidden}
+.scbi-score-top{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.68);font-size:9px;letter-spacing:.13em;font-weight:850}
+.scbi-score-top span:last-child{padding:5px 8px;border:1px solid rgba(255,255,255,.24);border-radius:99px;color:#00ff98;font-size:10px;letter-spacing:.04em}
+.scbi-score-body{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:15px;margin:13px 0 2px}
+.scbi-score-orbit{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#00ff85 var(--score-angle,0deg),rgba(255,255,255,.14) 0deg);position:relative}
+.scbi-score-orbit:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#2a0030;border:1px solid rgba(255,255,255,.12)}
+.scbi-score-orbit>div{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.scbi-score-orbit strong{font:700 36px/.95 Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
+.scbi-score-orbit small{font-size:9px;letter-spacing:.16em;color:#00ff98;font-weight:900;margin-top:6px}
+.scbi-score-copy h4{font:700 22px/1.1 Georgia,serif;margin:0 0 5px;color:#fff}
+.scbi-score-copy p{color:rgba(255,255,255,.72);font-size:11px;line-height:1.45;margin:0}
+.scbi-score-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.16);margin-top:10px;padding-top:8px;font-size:9px;color:rgba(255,255,255,.6);letter-spacing:.08em}
+.scbi-score-foot b{color:#00ff98;font-size:12px;font-variant-numeric:tabular-nums}
+.scbi-fingerprint-card{background:var(--card)}
+#scbi-fingerprint{display:block;width:min(100%,370px);height:auto;margin:0 auto 2px;overflow:visible}
+#scbi-fingerprint .scbi-radar-grid{fill:none;stroke:var(--line);stroke-width:1}
+#scbi-fingerprint .scbi-radar-axis{stroke:var(--line);stroke-width:1}
+#scbi-fingerprint .scbi-radar-label{font:800 9px system-ui;fill:var(--mut);letter-spacing:.04em}
+#scbi-fingerprint .scbi-radar-weight{font:700 8px system-ui;fill:var(--acc)}
+#scbi-fingerprint .scbi-radar-poly{fill:#e90052;fill-opacity:.2;stroke:#e90052;stroke-width:2.5;stroke-linejoin:round}
+.scbi-components{display:grid;gap:10px;margin-top:2px}
+.scbi-component{display:grid;gap:5px}
+.scbi-component-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px}
+.scbi-component-top strong{font-weight:800}
+.scbi-component-top b{font:750 11px Georgia,serif;color:var(--acc);white-space:nowrap}
+.scbi-component-track{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.scbi-component-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00c77d,#e90052)}
+.scbi-component-meta{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:9px;line-height:1.35}
+.scbi-sensitivity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scbi-sensitivity-item{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:9px;min-width:0}
+.scbi-sensitivity-item.active{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.scbi-sensitivity-item span{display:block;color:var(--mut);font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.scbi-sensitivity-item b{display:block;font:700 23px/1.1 Georgia,serif;margin:5px 0;color:var(--ink)}
+.scbi-sensitivity-item small{display:block;color:var(--mut);font-size:9px;line-height:1.35}
+.scbi-peer-card{margin-top:15px;background:var(--card)}
+.scbi-compare{gap:8px}
+.scbi-compare button{border-radius:12px;padding:9px 12px;background:var(--bg);font-size:11px}
+.scbi-compare button strong{font:750 13px Georgia,serif}
+.scbi-method-note{line-height:1.6}
+@media(max-width:900px){.scbi-main-grid{grid-template-columns:1fr}.scbi-map-shell svg{min-height:250px}}
+@media(max-width:560px){.scbi-heading{gap:10px}.scbi-league-stamp{min-width:83px;padding:8px}.scbi-league-stamp b{font-size:27px}.scbi-signal{grid-template-columns:42px minmax(0,1fr);padding:12px;gap:10px}.scbi-signal-mark{width:40px;height:40px}.scbi-signal-side{grid-column:2;border-inline-start:0;border-top:1px solid rgba(255,255,255,.18);padding:7px 0 0;text-align:start;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.scbi-signal-side b{font-size:18px;margin:0}.scbi-toolbar{align-items:stretch}.scbi-club-pick{max-width:none;flex-basis:100%}.scbi-lens-buttons button{font-size:10px;padding:6px 8px}.scbi-score-body{grid-template-columns:100px minmax(0,1fr);gap:10px}.scbi-score-orbit{width:96px;height:96px}.scbi-score-orbit strong{font-size:29px}.scbi-rank-row{grid-template-columns:22px minmax(74px,.8fr) minmax(50px,1fr) 36px;gap:6px;padding:7px 5px}.scbi-map-scale{display:none}}
+
 @media(max-width:760px){.atlas-orbit-row,.atlas-scbi-layout{grid-template-columns:1fr}.atlas-focus{border-inline-start:0;border-top:3px solid var(--acc);padding:14px 4px}.atlas-total{font-size:20px}.atlas-map-shell svg{min-height:210px}}
 
 /* Geography of What If — uses the Atlas palette and existing map projection */
@@ -277,13 +370,73 @@ WHERE ST_DWithin(geom::geography,
 <div class="atlas-footnote" id="ati-note"></div>
 </div></div>
 <div hidden="" id="p-scbi">
-<p class="sub" data-ar="مؤشر مركب يقارن العبء المكاني للسفر بين الأندية من خلال المسافة والرحلات الطويلة وتتابع مباريات الخارج وزمن القيادة.">A composite comparison of spatial travel burden: distance, long-trip exposure, consecutive away rounds and routed driving time.</p>
-<div class="atlas-feature">
-<div class="atlas-feature-head"><div><span class="atlas-kicker">SPATIAL COMPETITIVE BURDEN / 02</span><h3 class="atlas-feature-title">Competitive burden fingerprint</h3><p class="note">A spatial signature for each club — not a fairness verdict or a measure of sporting performance.</p></div><div class="atlas-total" id="scbi-total"></div></div>
-<div class="atlas-scbi-layout"><div class="atlas-map-shell"><svg aria-label="England map showing club competitive burden" id="scbi-map" role="img" viewbox="0 0 760 520"></svg><div class="atlas-map-legend"><span><i class="scbi-halo"></i> Relative SCBI burden</span><span><i class="route-dot"></i> Stadiums</span></div></div>
-<div class="atlas-fingerprint-panel"><div class="atlas-club-select"><label for="scbi-club">Explore club</label><select id="scbi-club"></select></div><svg aria-label="Four component SCBI radial fingerprint" id="scbi-fingerprint" role="img" viewbox="0 0 320 320"></svg><div id="scbi-focus"></div></div></div>
-<div class="atlas-compare" id="scbi-compare"></div><div class="atlas-footnote" id="scbi-method-note"></div>
-</div></div></div>
+<section class="scbi-shell">
+  <header class="scbi-heading">
+    <div>
+      <span class="scbi-kicker">SPATIAL COMPETITIVE BURDEN INDEX / 02</span>
+      <h3 class="scbi-title" data-ar="بصمة العبء التنافسي">Competitive burden fingerprint</h3>
+      <p class="scbi-lede" data-ar="أربعة أبعاد مكانية تتحول إلى بصمة واحدة لكل نادٍ. استكشف ما الذي يصنع العبء، وأين يقع النادي بين منافسيه، وهل يتغير ترتيبه عندما تتغير أولوية القياس.">Four spatial dimensions become one signature for every club. Explore what drives the burden, where the club sits in the league, and whether its position changes when the measurement priorities change.</p>
+    </div>
+    <div class="scbi-league-stamp"><span data-ar="الأندية المقارنة">LEAGUE FIELD</span><b id="scbi-total">20</b><small data-ar="ناديًا · نفس المنهج">CLUBS · ONE METHOD</small></div>
+  </header>
+
+  <div class="scbi-signal" aria-live="polite">
+    <div class="scbi-signal-mark"><span>SCBI</span><b>!</b></div>
+    <div class="scbi-signal-copy"><span class="scbi-eyebrow" data-ar="الإشارة التحليلية للنادي المختار">THE SELECTED CLUB'S BURDEN SIGNAL</span><p id="scbi-storyline">Select a club to read its spatial burden signature.</p></div>
+    <div class="scbi-signal-side"><span data-ar="متوسط الدوري">LEAGUE MEAN</span><b id="scbi-league-mean">—</b><small data-ar="مقياس مئيني من 100">PERCENTILE SCALE / 100</small></div>
+  </div>
+
+  <div class="scbi-toolbar">
+    <div class="scbi-club-pick"><label for="scbi-club" data-ar="استكشف النادي">EXPLORE CLUB</label><select id="scbi-club"></select></div>
+    <div class="scbi-lenses"><span data-ar="اختبر أولوية القياس">WEIGHT LENS</span>
+      <div class="scbi-lens-buttons" role="group" aria-label="SCBI weighting profile">
+        <button type="button" data-scbi-lens="balanced" aria-pressed="true" data-ar="الأساسي">Baseline</button>
+        <button type="button" data-scbi-lens="distance" aria-pressed="false" data-ar="المسافة أولًا">Distance-led</button>
+        <button type="button" data-scbi-lens="schedule" aria-pressed="false" data-ar="الجدول أولًا">Schedule-led</button>
+        <button type="button" data-scbi-lens="time" aria-pressed="false" data-ar="زمن القيادة أولًا">Time-led</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scbi-main-grid">
+    <div class="scbi-left-stack">
+      <section class="scbi-card scbi-map-card">
+        <div class="scbi-card-head"><div><span class="scbi-eyebrow" data-ar="الصورة المكانية للدوري">THE LEAGUE'S SPATIAL FIELD</span><h4 data-ar="أين يقع العبء؟">Where burden sits</h4><p data-ar="كل نقطة ملعب. حجم الهالة يعكس درجة SCBI النسبية، والضغط على أي نادٍ يفتح بصمته.">Each point is a stadium. Halo size reflects relative SCBI; select a club to inspect its fingerprint.</p></div><div class="scbi-map-scale"><span data-ar="أقل عبئًا">LOWER</span><i></i><span data-ar="أعلى عبئًا">HIGHER</span></div></div>
+        <div class="atlas-map-shell scbi-map-shell"><svg aria-label="England map showing each club's relative competitive burden" id="scbi-map" role="img" viewbox="0 0 760 520"></svg><div class="atlas-map-legend"><span><i class="scbi-halo"></i><span data-ar="مؤشر العبء النسبي">Relative burden index</span></span><span><i class="route-dot"></i><span data-ar="موقع الملعب">Stadium location</span></span><span class="scbi-map-note" data-ar="خريطة تخطيطية · ليست حدودًا للعبء">SCHEMATIC MAP · NOT A BURDEN TERRITORY</span></div></div>
+      </section>
+
+      <section class="scbi-card scbi-rank-card">
+        <div class="scbi-card-head"><div><span class="scbi-eyebrow" data-ar="ترتيب الأندية">CLUB RANKING</span><h4 data-ar="مقارنة العشرين ناديًا">The 20-club comparison</h4><p id="scbi-rank-caption" data-ar="مرتبة حسب مؤشر SCBI الأساسي من الأعلى إلى الأقل.">Ranked by the baseline SCBI, highest to lowest.</p></div><div class="scbi-rank-key"><span data-ar="المختار">SELECTED</span><i></i></div></div>
+        <div id="scbi-ranking" class="scbi-ranking" aria-label="Interactive SCBI club ranking"></div>
+      </section>
+    </div>
+
+    <div class="scbi-right-stack">
+      <section class="scbi-score-card">
+        <div class="scbi-score-top"><span data-ar="المؤشر المركب">COMPOSITE INDEX</span><span id="scbi-rank-badge">— / 20</span></div>
+        <div class="scbi-score-body"><div class="scbi-score-orbit" id="scbi-score-orbit"><div><strong id="scbi-score">—</strong><small>SCBI</small></div></div><div class="scbi-score-copy" id="scbi-focus"><h4 id="scbi-club-name">Choose a club</h4><p id="scbi-rank-story">A relative measure across the 20-club field.</p><div class="scbi-score-foot"><span data-ar="الفارق عن متوسط الدوري">GAP VS LEAGUE MEAN</span><b id="scbi-score-gap">—</b></div></div></div>
+      </section>
+
+      <section class="scbi-card scbi-fingerprint-card">
+        <div class="scbi-card-head"><div><span class="scbi-eyebrow" data-ar="البصمة الرباعية">FOUR-DIMENSION FINGERPRINT</span><h4 data-ar="ممّ يتكوّن العبء؟">What shapes the burden?</h4><p data-ar="الدرجات المئينية قبل تطبيق وزن كل مكوّن في المعادلة.">Percentile scores before each component's formula weight is applied.</p></div></div>
+        <svg aria-label="Four component SCBI radial fingerprint" id="scbi-fingerprint" role="img" viewbox="0 0 380 350"></svg>
+        <div id="scbi-components" class="scbi-components"></div>
+      </section>
+
+      <section class="scbi-card scbi-sensitivity-card">
+        <div class="scbi-card-head"><div><span class="scbi-eyebrow" data-ar="اختبار حساسية الأوزان">WEIGHT SENSITIVITY</span><h4 data-ar="هل يتغير ترتيب النادي؟">Does the rank move?</h4><p data-ar="قارن الترتيب الأساسي بثلاثة سيناريوهات بديلة للأوزان. هذه اختبارات حساسية وليست مؤشرات جديدة معتمدة.">Compare the baseline rank with three alternative weighting scenarios. These are sensitivity tests, not new official indices.</p></div></div>
+        <div id="scbi-sensitivity" class="scbi-sensitivity"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="scbi-peer-card scbi-card">
+    <div class="scbi-card-head"><div><span class="scbi-eyebrow" data-ar="أقرب البصمات">CLOSEST INDEX NEIGHBOURS</span><h4 data-ar="من يشبه هذا النادي في العبء؟">Which clubs have a similar burden score?</h4><p data-ar="أقرب ثلاثة أندية إلى الدرجة الأساسية للنادي المختار. اضغط للمقارنة المباشرة.">The three clubs closest to the selected club's baseline score. Select one to compare directly.</p></div></div>
+    <div class="atlas-compare scbi-compare" id="scbi-compare"></div>
+  </section>
+  <div class="atlas-footnote scbi-method-note" id="scbi-method-note"></div>
+</section>
+</div>
 <div hidden="" id="p-rec">
 <div class="rec-shell">
  <div class="rec-head"><div><span class="rec-kicker">SCHEDULE GEOGRAPHY / 04</span><h3>Geography of Recovery</h3><p>Explore where large stadium-to-stadium displacements coincide with short intervals between kick-offs. This measures geographic schedule pressure — not physiological recovery or fatigue.</p></div><div class="rec-season"><b id="rec-season-count">37</b><small>TRANSITIONS / SEASON</small></div></div>
@@ -775,24 +928,67 @@ function scbiStats(){
  if(!TTR)return null;
  const base=awayTravelStats().rows.map(r=>{
   const trips=FXA.filter(f=>f[0]===r.code&&idx[f[1]]!=null).map(f=>({gw:+f[2],km:D[r.i][idx[f[1]]],minutes:TTM[r.i][idx[f[1]]]})).sort((a,b)=>a.gw-b.gw);
+  // Existing long-trip severity rule is retained exactly: <200=0, 200–299=25, 300–399=60, 400+=100.
   const longScore=trips.length?trips.reduce((a,t)=>a+(t.km<200?0:t.km<300?25:t.km<400?60:100),0)/trips.length:0;
   const gws=new Set(trips.map(t=>t.gw));let consecutive=0,streak=0,maxStreak=0;
   for(let gw=1;gw<=38;gw++){if(gws.has(gw)){streak++;maxStreak=Math.max(maxStreak,streak)}else streak=0;if(gws.has(gw)&&gws.has(gw+1))consecutive++}
-  return {...r,longExposure:longScore,consecutive,maxStreak};
+  return {...r,longExposure:longScore,longTrips:trips.filter(t=>t.km>=200).length,awayFixtures:trips.length,consecutive,maxStreak};
  });
  const percentile=key=>{const sorted=base.map((r,i)=>({v:r[key],i})).sort((a,b)=>a.v-b.v);const out=Array(base.length).fill(0);let a=0;while(a<sorted.length){let b=a+1;while(b<sorted.length&&sorted[b].v===sorted[a].v)b++;const rank=(a+b-1)/2;const score=sorted.length>1?rank/(sorted.length-1)*100:0;for(let j=a;j<b;j++)out[sorted[j].i]=score;a=b}return out};
  const fields=[['total','dScore'],['longExposure','lScore'],['consecutive','sScore'],['roadMin','tScore']];fields.forEach(([src,dst])=>{const v=percentile(src);base.forEach((r,i)=>r[dst]=v[i])});
- base.forEach(r=>r.scbi=.35*r.dScore+.25*r.lScore+.25*r.sScore+.15*r.tScore);
- const profiles={distance:[.50,.20,.20,.10],schedule:[.25,.20,.40,.15],time:[.25,.20,.20,.35]};
- Object.entries(profiles).forEach(([name,w])=>{const ranked=base.map(r=>({code:r.code,score:w[0]*r.dScore+w[1]*r.lScore+w[2]*r.sScore+w[3]*r.tScore})).sort((a,b)=>b.score-a.score);ranked.forEach((q,i)=>{const r=base.find(x=>x.code===q.code);r[name+'Rank']=i+1})});
- base.forEach(r=>{const ranks=[r.distanceRank,r.scheduleRank,r.timeRank];r.rankRange=Math.max(...ranks)-Math.min(...ranks)});
- base.sort((a,b)=>b.scbi-a.scbi);
- return {rows:base,mean:base.reduce((a,r)=>a+r.scbi,0)/base.length,max:base[0],min:base[base.length-1],high:base.filter(r=>r.scbi>=75).length,stable:base.filter(r=>r.rankRange<=2).length};
+ const profiles={balanced:[.35,.25,.25,.15],distance:[.50,.20,.20,.10],schedule:[.25,.20,.40,.15],time:[.25,.20,.20,.35]};
+ base.forEach(r=>{r.contributions={distance:.35*r.dScore,longTrips:.25*r.lScore,schedule:.25*r.sScore,time:.15*r.tScore};r.scbi=Object.values(r.contributions).reduce((a,b)=>a+b,0);r.profileScores={};Object.entries(profiles).forEach(([name,w])=>r.profileScores[name]=w[0]*r.dScore+w[1]*r.lScore+w[2]*r.sScore+w[3]*r.tScore)});
+ Object.keys(profiles).forEach(name=>{const ranked=[...base].sort((a,b)=>b.profileScores[name]-a.profileScores[name]);ranked.forEach((r,i)=>{r.profileRanks??={};r.profileRanks[name]=i+1})});
+ base.forEach(r=>{const ranks=Object.values(r.profileRanks);r.rankRange=Math.max(...ranks)-Math.min(...ranks);r.baselineRank=r.profileRanks.balanced});
+ const rows=[...base].sort((a,b)=>b.scbi-a.scbi),scores=rows.map(r=>r.scbi).sort((a,b)=>a-b),mid=scores.length?((scores[9]+scores[10])/2):0;
+ return {rows,mean:rows.reduce((a,r)=>a+r.scbi,0)/(rows.length||1),median:mid,max:rows[0],min:rows[rows.length-1],high:rows.filter(r=>r.scbi>=75).length,stable:rows.filter(r=>r.rankRange<=2).length};
 }
-let scbiSelected=0;
-function renderScbiMap(data){const m=mapBase('scbi-map');if(!m)return;const max=Math.max(...data.rows.map(r=>r.scbi),1);m.svg.innerHTML+=data.rows.map(r=>{const p=m.pts[r.i],rad=7+18*r.scbi/max;return `<g data-club="${r.i}" role="button" tabindex="0" aria-label="${r.club}: SCBI ${r.scbi.toFixed(1)}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="${rad}" fill="#e90052" opacity=".13"/><circle cx="${p.x}" cy="${p.y}" r="${Math.max(4,rad*.34)}" fill="#e90052" opacity=".85"/><circle class="map-point ${r.i===scbiSelected?'selected':''}" cx="${p.x}" cy="${p.y}" r="${r.i===scbiSelected?7:5}" fill="#00ff85"/><text class="map-label" x="${p.x+8}" y="${p.y-7}">${r.code}</text></g>`}).join('');m.svg.querySelectorAll('[data-club]').forEach(el=>{const choose=()=>{scbiSelected=+el.dataset.club;drawSCBI()};el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});}
-function drawFingerprint(r){const svg=$('scbi-fingerprint');if(!svg)return;const vals=[r.dScore,r.lScore,r.sScore,r.tScore],labels=['DISTANCE','LONG TRIPS','SCHEDULE','DRIVING TIME'],weights=['35%','25%','25%','15%'],cx=160,cy=158,R=108;let rings='';[25,50,75,100].forEach(v=>rings+=`<circle cx="${cx}" cy="${cy}" r="${R*v/100}" fill="none" stroke="var(--line)" stroke-width="1"/>`);let axes='',poly=[];for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),v=vals[i],px=cx+R*v/100*Math.cos(a),py=cy+R*v/100*Math.sin(a);axes+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text class="atlas-radar-label" x="${cx+130*Math.cos(a)}" y="${cy+130*Math.sin(a)}">${labels[i]}</text><text class="atlas-radar-label" x="${cx+78*Math.cos(a)}" y="${cy+78*Math.sin(a)}">${weights[i]}</text>`;poly.push(`${px},${py}`)}svg.innerHTML=`${rings}${axes}<polygon points="${poly.join(' ')}" fill="#e90052" fill-opacity=".2" stroke="#e90052" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="4" fill="#00ff85"/><text x="${cx}" y="${cy-7}" text-anchor="middle" fill="var(--mut)" font-size="10">SCBI</text><text x="${cx}" y="${cy+20}" text-anchor="middle" fill="var(--ink)" font-size="25" font-weight="700">${r.scbi.toFixed(1)}</text>`;}
-function drawSCBI(){const data=scbiStats();if(!data){$('scbi-total').innerHTML='—<small>valid routed matrix required</small>';$('scbi-focus').innerHTML=kv(tr('SCBI'),'—');$('scbi-method-note').textContent=tt('This index needs a valid travel.json OSRM driving matrix. Estimated fallback times are not accepted as routed data.','يحتاج المؤشر إلى مصفوفة قيادة OSRM صالحة في travel.json. لا تُقبل أزمنة التقدير البديلة باعتبارها توجيهًا فعليًا.');$('scbi-fingerprint').innerHTML='';$('scbi-map').innerHTML='';return}const r=data.rows.find(x=>x.i===scbiSelected)||data.rows[0];$('scbi-total').innerHTML='0–100<small>percentile-based index</small>';renderScbiMap(data);drawFingerprint(r);const sel=$('scbi-club');if(sel){const old=sel.value;sel.innerHTML=K.map((k,i)=>`<option value="${i}">${k[1]}</option>`).join('');sel.value=String(scbiSelected);sel.onchange=()=>{scbiSelected=+sel.value;drawSCBI()};} $('scbi-focus').innerHTML=`<div class="atlas-focus" style="padding:8px 0;border:0"><h4>${r.club}</h4><div class="atlas-score">${r.scbi.toFixed(1)} <small>/ 100 SCBI</small></div><div class="note">Rank ${data.rows.findIndex(x=>x.i===r.i)+1} of 20 · ${r.rankRange<=2?'Stable':'Weight-sensitive'} under alternative weights</div><div class="atlas-metrics"><div class="atlas-metric"><b>${r.total.toFixed(0)} km</b><span>Total away distance</span></div><div class="atlas-metric"><b>${r.longExposure.toFixed(1)}</b><span>Long-trip exposure</span></div><div class="atlas-metric"><b>${r.consecutive}</b><span>Consecutive away pairs</span></div><div class="atlas-metric"><b>${(r.roadMin/60).toFixed(1)} h</b><span>Routed driving time</span></div></div></div>`;$('scbi-compare').innerHTML=data.rows.filter(x=>x.i!==r.i).sort((a,b)=>Math.abs(a.scbi-r.scbi)-Math.abs(b.scbi-r.scbi)).slice(0,3).map(x=>`<button data-club="${x.i}">${x.club} · ${x.scbi.toFixed(1)}</button>`).join('');$('scbi-compare').querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{scbiSelected=+b.dataset.club;drawSCBI()});$('scbi-method-note').textContent=tt('SCBI formula and weights are unchanged: 35% total distance, 25% long-trip exposure, 25% consecutive away rounds and 15% routed driving time. Components are percentile-ranked across the 20 clubs. Driving time uses OSRM stadium-to-stadium routing, not live traffic or individual fan journeys.','لم تتغير معادلة المؤشر أو أوزانه: 35% إجمالي المسافة، 25% التعرض للرحلات الطويلة، 25% تتابع جولات الخارج، و15% زمن القيادة. تُحوّل المكونات إلى رتب مئينية بين الأندية العشرين. زمن القيادة توجيه OSRM بين الملاعب، وليس حركة مرور لحظية أو رحلة مشجع.');}
+let scbiSelected=0,scbiLens='balanced';
+function scbiEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderScbiMap(data){
+ const m=mapBase('scbi-map');if(!m)return;
+ const vals=data.rows.map(r=>r.scbi),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min);
+ m.svg.innerHTML+=data.rows.map(r=>{const p=m.pts[r.i],n=(r.scbi-min)/range,rad=8+15*n,fill=n>.72?'#e90052':n>.35?'#a66ab0':'#00c77d',sel=r.i===scbiSelected;return `<g data-club="${r.i}" role="button" tabindex="0" aria-label="${scbiEsc(r.club)}: SCBI ${r.scbi.toFixed(1)}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="${rad+8}" fill="${fill}" opacity="${sel?.22:.11}"/><circle cx="${p.x}" cy="${p.y}" r="${rad}" fill="none" stroke="${fill}" stroke-width="${sel?3:1.5}" opacity=".9"/><circle class="map-point ${sel?'selected':''}" cx="${p.x}" cy="${p.y}" r="${sel?6.5:4.5}" style="fill:${sel?'#00ff85':fill}" fill="${fill}"/><text class="map-label" x="${p.x+8}" y="${p.y-7}" style="font-weight:${sel?900:650}">${r.code}</text><title>${scbiEsc(r.club)} · SCBI ${r.scbi.toFixed(1)} · #${r.baselineRank}/20</title></g>`}).join('');
+ m.svg.querySelectorAll('[data-club]').forEach(el=>{const choose=()=>{scbiSelected=+el.dataset.club;drawSCBI()};el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
+}
+function drawFingerprint(r){
+ const svg=$('scbi-fingerprint');if(!svg)return;
+ const vals=[r.dScore,r.lScore,r.sScore,r.tScore],labels=[tt('DISTANCE','المسافة'),tt('LONG TRIPS','الرحلات الطويلة'),tt('SCHEDULE','الجدول'),tt('DRIVING TIME','زمن القيادة')],weights=['35%','25%','25%','15%'],cx=190,cy=177,R=103,ends=[];let rings='';[25,50,75,100].forEach(v=>rings+=`<circle class="scbi-radar-grid" cx="${cx}" cy="${cy}" r="${R*v/100}"/>`);
+ let axes='';for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),v=Math.max(0,Math.min(100,vals[i])),px=cx+R*v/100*Math.cos(a),py=cy+R*v/100*Math.sin(a);axes+=`<line class="scbi-radar-axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;ends.push(`${px},${py}`)}
+ const labelPos=[{x:cx,y:29,anchor:'middle',wy:42},{x:363,y:cy+4,anchor:'end',wy:cy+18},{x:cx,y:337,anchor:'middle',wy:320},{x:17,y:cy+4,anchor:'start',wy:cy+18}];
+ let labelSvg='';labelPos.forEach((p,i)=>{labelSvg+=`<text class="scbi-radar-label" x="${p.x}" y="${p.y}" text-anchor="${p.anchor}">${scbiEsc(labels[i])}</text><text class="scbi-radar-weight" x="${p.x}" y="${p.wy}" text-anchor="${p.anchor}">${weights[i]}</text>`});
+ svg.innerHTML=`${rings}${axes}<polygon class="scbi-radar-poly" points="${ends.join(' ')}"/><circle cx="${cx}" cy="${cy}" r="5" fill="#00ff85" stroke="var(--card)" stroke-width="2"/><text x="${cx}" y="${cy-7}" text-anchor="middle" fill="var(--mut)" font-size="9" font-weight="800">SCBI</text><text x="${cx}" y="${cy+20}" text-anchor="middle" fill="var(--ink)" font-size="25" font-weight="800">${r.scbi.toFixed(1)}</text>${labelSvg}`;
+}
+function drawSCBI(){
+ const data=scbiStats();
+ if(!data){
+  $('scbi-total').textContent='—';$('scbi-storyline').textContent=tt('A valid OSRM routed driving matrix is needed before SCBI can be calculated.','يلزم توفر مصفوفة قيادة فعلية من OSRM قبل حساب مؤشر SCBI.');$('scbi-league-mean').textContent='—';$('scbi-ranking').innerHTML=`<p class="note">${tt('SCBI is unavailable because travel.json does not contain a valid routed driving matrix. Estimated fallback times are not accepted.','المؤشر غير متاح لأن travel.json لا يحتوي على مصفوفة قيادة فعلية صالحة. لا تُقبل أزمنة التقدير البديلة.')}</p>`;$('scbi-fingerprint').innerHTML='';$('scbi-components').innerHTML='';$('scbi-sensitivity').innerHTML='';$('scbi-map').innerHTML='';$('scbi-compare').innerHTML='';$('scbi-score').textContent='—';$('scbi-rank-badge').textContent='— / 20';$('scbi-score-gap').textContent='—';$('scbi-method-note').textContent=tt('The index is withheld rather than substituting estimated driving times.','يتم إيقاف حساب المؤشر بدلًا من استبدال زمن القيادة الفعلي بتقديرات تقريبية.');return;
+ }
+ const r=data.rows.find(x=>x.i===scbiSelected)||data.rows[0],rank=r.profileRanks[scbiLens]||r.baselineRank,activeScore=r.profileScores[scbiLens]??r.scbi,baseRank=r.baselineRank,rankDelta=baseRank-rank;
+ const componentList=[
+  {key:'distance',label:tt('Total away distance','إجمالي مسافة السفر'),score:r.dScore,weight:35,raw:`${Math.round(r.total).toLocaleString('en-GB')} km`,contribution:r.contributions.distance},
+  {key:'longTrips',label:tt('Long-trip exposure','التعرض للرحلات الطويلة'),score:r.lScore,weight:25,raw:`${r.longTrips} / ${r.awayFixtures} ${tt('trips ≥ 200 km','رحلة ≥ 200 كم')}`,contribution:r.contributions.longTrips,detail:`${tt('Severity index','مؤشر الشدة')} ${r.longExposure.toFixed(1)} / 100`},
+  {key:'schedule',label:tt('Consecutive away-round pairs','أزواج جولات الخارج المتتالية'),score:r.sScore,weight:25,raw:`${r.consecutive} ${tt('adjacent pairs','زوجًا متتاليًا')}`,contribution:r.contributions.schedule},
+  {key:'time',label:tt('Routed driving time','زمن القيادة الموجّه'),score:r.tScore,weight:15,raw:`${(r.roadMin/60).toFixed(1)} h`,contribution:r.contributions.time}
+ ];
+ const driver=[...componentList].sort((a,b)=>b.contribution-a.contribution)[0],driverShare=r.scbi?driver.contribution/r.scbi*100:0,meanGap=r.scbi-data.mean,shiftText=rankDelta===0?tt('unchanged','دون تغيير'):rankDelta>0?tt(`up ${rankDelta} places`,`صعود ${rankDelta} مراكز`):tt(`down ${Math.abs(rankDelta)} places`,`تراجع ${Math.abs(rankDelta)} مراكز`);
+ $('scbi-total').textContent='20';$('scbi-league-mean').textContent=data.mean.toFixed(1);
+ $('scbi-storyline').textContent=tt(`${r.club}'s burden signature is led by ${driver.label.toLowerCase()}: it contributes ${driver.contribution.toFixed(1)} of ${r.scbi.toFixed(1)} SCBI points (${driverShare.toFixed(0)}%). The club ranks ${baseRank} of 20 under the baseline weights; its position is ${shiftText} under the active ${scbiLens==='balanced'?'baseline':scbiLens+'-led'} lens.`, `بصمة ${r.club} يقودها مكوّن ${driver.label}: يضيف ${driver.contribution.toFixed(1)} نقطة من أصل ${r.scbi.toFixed(1)} في SCBI (${driverShare.toFixed(0)}%). ترتيب النادي الأساسي ${baseRank} من 20، ويتغير ترتيبه ${shiftText} عند تفعيل منظور ${scbiLens==='balanced'?'الأوزان الأساسية':scbiLens==='distance'?'المسافة أولًا':scbiLens==='schedule'?'الجدول أولًا':'زمن القيادة أولًا'}.`);
+ $('scbi-score').textContent=r.scbi.toFixed(1);$('scbi-score-orbit').style.setProperty('--score-angle',`${r.scbi*3.6}deg`);$('scbi-rank-badge').textContent=`#${baseRank} / 20`;$('scbi-club-name').textContent=r.club;$('scbi-score-gap').textContent=`${meanGap>=0?'+':''}${meanGap.toFixed(1)}`;
+ $('scbi-rank-story').textContent=tt(`Baseline rank #${baseRank}. Active lens: #${rank} (${shiftText}).`, `الترتيب الأساسي #${baseRank}. المنظور الحالي: #${rank} (${shiftText}).`);
+ const sel=$('scbi-club');if(sel){const current=String(scbiSelected);sel.innerHTML=K.map((k,i)=>`<option value="${i}">${scbiEsc(k[1])}</option>`).join('');sel.value=current;sel.onchange=()=>{scbiSelected=+sel.value;drawSCBI()}}
+ document.querySelectorAll('[data-scbi-lens]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.scbiLens===scbiLens));b.onclick=()=>{scbiLens=b.dataset.scbiLens;drawSCBI()}});
+ $('scbi-rank-caption').textContent=tt(scbiLens==='balanced'?'Ranked by baseline SCBI, highest to lowest.':`Ranked by the ${scbiLens}-led sensitivity profile; baseline SCBI remains unchanged.`,scbiLens==='balanced'?'مرتبة حسب مؤشر SCBI الأساسي من الأعلى إلى الأقل.':`مرتبة حسب سيناريو ${scbiLens==='distance'?'المسافة':scbiLens==='schedule'?'الجدول':'زمن القيادة'} أولًا؛ قيمة SCBI الأساسية لا تتغير.`);
+ const ordered=[...data.rows].sort((a,b)=>b.profileScores[scbiLens]-a.profileScores[scbiLens]);
+ $('scbi-ranking').innerHTML=ordered.map((x,i)=>{const active=x.i===r.i,score=x.profileScores[scbiLens],label=scbiLens==='balanced'?'SCBI':tt('Scenario score','درجة السيناريو');return `<button type="button" class="scbi-rank-row" data-club="${x.i}" aria-pressed="${active}"><span class="scbi-rank-no">${i+1}</span><span class="scbi-rank-club">${scbiEsc(x.club)}</span><span class="scbi-rank-bar"><i style="width:${Math.max(0,Math.min(100,score))}%"></i></span><span class="scbi-rank-value" title="${label}">${score.toFixed(1)}</span></button>`}).join('');
+ $('scbi-ranking').querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{scbiSelected=+b.dataset.club;drawSCBI()});
+ renderScbiMap(data);drawFingerprint(r);
+ $('scbi-components').innerHTML=componentList.map(c=>`<div class="scbi-component"><div class="scbi-component-top"><strong>${scbiEsc(c.label)}</strong><b>${c.score.toFixed(0)} ${tt('PERCENTILE','مئيني')}</b></div><div class="scbi-component-track"><i style="width:${Math.max(0,Math.min(100,c.score))}%"></i></div><div class="scbi-component-meta"><span>${c.weight}% ${tt('weight','وزن')} · ${c.contribution.toFixed(1)} ${tt('points contributed','نقطة مضافة')}</span><span>${c.raw}</span></div>${c.detail?`<div class="scbi-component-meta"><span>${c.detail}</span></div>`:''}</div>`).join('');
+ const sensitivity=[['balanced',tt('BASELINE','الأساسي')],['distance',tt('DISTANCE-LED','المسافة أولًا')],['schedule',tt('SCHEDULE-LED','الجدول أولًا')],['time',tt('TIME-LED','زمن القيادة أولًا')]];
+ $('scbi-sensitivity').innerHTML=sensitivity.map(([key,label])=>{const rr=r.profileRanks[key],delta=baseRank-rr,move=delta===0?tt('No rank change','لا تغيير'):delta>0?tt(`Up ${delta}`,`صعود ${delta}`):tt(`Down ${Math.abs(delta)}`,`تراجع ${Math.abs(delta)}`);return `<div class="scbi-sensitivity-item ${key===scbiLens?'active':''}"><span>${label}</span><b>#${rr} <small style="font:600 10px system-ui;color:var(--mut)">/ 20</small></b><small>${move} · ${r.profileScores[key].toFixed(1)} ${tt('score','درجة')}</small></div>`}).join('');
+ $('scbi-compare').innerHTML=data.rows.filter(x=>x.i!==r.i).sort((a,b)=>Math.abs(a.scbi-r.scbi)-Math.abs(b.scbi-r.scbi)).slice(0,3).map(x=>`<button type="button" data-club="${x.i}">${scbiEsc(x.club)} · <strong>${x.scbi.toFixed(1)}</strong></button>`).join('');$('scbi-compare').querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{scbiSelected=+b.dataset.club;drawSCBI()});
+ $('scbi-method-note').textContent=tt('Method: SCBI = 35% total away distance + 25% long-trip exposure + 25% consecutive away-round pairs + 15% routed driving time. Each component is converted to a percentile among the 20 clubs before weighting. Long-trip severity keeps the existing bands (<200 km = 0; 200–299 = 25; 300–399 = 60; 400+ = 100), averaged across away fixtures. Driving time uses the OSRM stadium-to-stadium matrix in travel.json, not live traffic or an individual supporter journey. Alternative lenses only test sensitivity to weights; they do not replace the baseline formula. The index describes relative spatial travel burden, not sporting performance, fairness or player fatigue. The stadium map is schematic.','المنهج: SCBI = 35% إجمالي مسافة السفر + 25% التعرض للرحلات الطويلة + 25% أزواج جولات الخارج المتتالية + 15% زمن القيادة الموجّه. يُحوَّل كل مكوّن إلى درجة مئينية بين الأندية العشرين قبل تطبيق الوزن. ويحتفظ مكوّن الرحلات الطويلة بشرائحه الأصلية (أقل من 200 كم = 0؛ من 200 إلى 299 = 25؛ من 300 إلى 399 = 60؛ 400 فأكثر = 100)، ثم يؤخذ متوسطها عبر رحلات الخارج. زمن القيادة مأخوذ من مصفوفة OSRM بين الملاعب في travel.json، وليس من المرور اللحظي أو رحلة مشجع بعينها. مناظير الأوزان البديلة لا تفعل سوى اختبار حساسية النتيجة ولا تستبدل المعادلة الأساسية. المؤشر يصف عبئًا مكانيًا نسبيًا للسفر، وليس الأداء الرياضي أو العدالة أو إجهاد اللاعبين. الخريطة تخطيطية.');
+}
 
 // THE GEOGRAPHY OF WHAT IF — interactive club-level counterfactual simulator.
 const WI={club:'NEW',original:[],order:[],slots:[],mode:'original',selected:0,history:[],decisions:[],decisionSelected:0,playing:false,timer:null,view:{x:0,y:0,w:640,h:810},drag:null,dragIndex:null,heatSelected:0};
