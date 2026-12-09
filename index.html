@@ -77,6 +77,17 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%;margin:6px 0}
 .method{margin-top:64px}.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
 .mgrid>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.mgrid h4{margin:0 0 6px;font:600 17px "Iowan Old Style",Georgia,serif}.mgrid p{margin:0;font-size:14px;color:var(--mut)}
 footer{margin-top:40px;padding:26px 16px 40px;text-align:center;color:var(--mut);font-size:13px}
+/* Minimal permanent dark signature */
+.atlas-signature{margin-top:34px;padding:0 18px 22px;text-align:center;color:var(--ink)}
+.atlas-signature-inner{max-width:760px;margin:0 auto;padding:12px 12px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.atlas-signature h2{margin:0 auto 7px;color:#fff;font:800 clamp(23px,4vw,34px)/1.05 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.035em;text-wrap:balance}
+.atlas-signature h2 em{color:var(--g);font-style:normal}
+.atlas-signature-copy{margin:0 auto 17px;color:#b9a8bf;font-size:13px;line-height:1.5}
+.atlas-copyright{display:flex;justify-content:center;align-items:center;gap:5px 14px;flex-wrap:wrap;border-top:1px solid rgba(192,168,201,.16);padding-top:12px;color:#a995af;font-size:10px;letter-spacing:.02em}
+.atlas-copyright b{color:#d8c6dd;font-weight:600}
+.atlas-footer-meta{display:block;margin-top:6px;color:#88758f;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:620px){.atlas-signature{padding-inline:12px}.atlas-copyright{flex-direction:column;gap:5px}}
+
 .modal{position:fixed;inset:0;background:rgba(20,0,24,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50}.modal.on{display:flex}
 .mbox{background:var(--card);border-radius:26px;padding:24px;max-width:600px;width:calc(100% - 28px);max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
 .mbox h3{font:700 28px/1.1 "Iowan Old Style",Georgia,serif;margin:0 0 6px}.mbox p{margin:0 0 16px;color:var(--mut)}
@@ -344,6 +355,64 @@ footer{margin-top:40px;padding:26px 16px 40px;text-align:center;color:var(--mut)
 .dvr-sync{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(0,230,154,.2);border-radius:13px;background:linear-gradient(100deg,rgba(0,230,154,.065),rgba(255,255,255,.018) 55%,rgba(164,93,190,.06))}
 .dvr-sync-item{display:flex;align-items:center;gap:9px;min-width:190px}.dvr-sync-item>div{display:grid;gap:4px}.dvr-sync-item small{font-size:8px;letter-spacing:1.25px;color:#a991b6;font-weight:800}.dvr-sync-item b{font-size:11px;line-height:1.35;color:#f7effa;font-weight:700}.dvr-sync-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#00e69a;box-shadow:0 0 12px rgba(0,230,154,.55)}.dvr-sync-source{margin-left:auto;color:#00e69a;font-size:8px;font-weight:800;letter-spacing:1.2px}
 @media(max-width:650px){.dvr-sync{align-items:flex-start;gap:12px}.dvr-sync-item{min-width:100%;}.dvr-sync-source{margin-left:17px}}
+
+/* Atlas methodology — grouped spatial framework */
+.atlas-method{margin-top:70px;padding-top:34px;border-top:1px solid rgba(255,255,255,.12)}
+.atlas-method-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.atlas-method-kicker,.atlas-method-index{font:800 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;color:var(--g)}
+.atlas-method-head h2{margin:8px 0 9px;font-size:clamp(30px,4.5vw,46px)}
+.atlas-method-intro{max-width:720px;margin:0;color:var(--mut);font-size:14px;line-height:1.7}
+.atlas-method-stamp{flex:none;display:grid;justify-items:end;gap:3px;color:#a98ab7}
+.atlas-method-stamp b{font:700 34px/1 Georgia,serif;color:var(--g)}.atlas-method-stamp span{font-size:8px;letter-spacing:.16em;font-weight:900}
+.atlas-method-group{margin:30px 0 34px}
+.atlas-method-grouphead{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.atlas-method-grouphead>span{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid rgba(0,255,133,.38);border-radius:11px;background:rgba(0,255,133,.07);color:var(--g);font:800 12px ui-monospace,monospace}
+.atlas-method-grouphead h3{font:700 21px/1.15 Georgia,serif;color:#fff;margin:0 0 3px}
+.atlas-method-grouphead p{font-size:11px;color:var(--mut);margin:0}
+.atlas-method-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:11px;margin:0}
+.atlas-method-grid>article{position:relative;min-width:0;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.105);border-radius:16px;padding:17px 17px 16px;transition:border-color .2s,transform .2s}
+.atlas-method-grid>article:hover{border-color:rgba(0,255,133,.42);transform:translateY(-2px)}
+.atlas-method-grid>article:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--g),rgba(233,0,82,.7));opacity:.8}
+.atlas-method-grid h4{margin:8px 0 7px;font:650 18px/1.2 Georgia,"Noto Naskh Arabic",serif;color:#fff}
+.atlas-method-grid p{margin:0;color:#c8b8cf;font-size:12px;line-height:1.75}
+.atlas-method-caveat{display:grid;grid-template-columns:175px 1fr;gap:16px;margin:28px 0 13px;padding:17px 18px;border:1px solid rgba(233,0,82,.27);border-radius:15px;background:linear-gradient(110deg,rgba(233,0,82,.075),rgba(255,255,255,.018))}
+.atlas-method-caveat>b{font:800 9px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:#ff76a6}
+.atlas-method-caveat p{margin:0;color:#c8b8cf;font-size:11px;line-height:1.7}
+.atlas-independent-note{margin:13px 0 0;color:#a98ab7;font-size:10px;line-height:1.6;text-align:center}
+.atlas-signature{margin-top:35px}
+.atlas-signature h2{font:800 clamp(32px,6vw,64px)/.98 ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em}
+.atlas-signature h2 em{font-style:normal;color:var(--g)}
+.atlas-signature-copy{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b9a3c2}
+.atlas-copyright{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);color:#c8b8cf;font-size:10px;letter-spacing:.035em}
+.atlas-copyright b{color:#fff;font-weight:800}
+@media(max-width:650px){.atlas-method-head{align-items:flex-start}.atlas-method-stamp{display:none}.atlas-method-grouphead h3{font-size:18px}.atlas-method-caveat{grid-template-columns:1fr;gap:5px}.atlas-copyright{justify-content:center;text-align:center;flex-direction:column}}
+/* Atlas Framework v2 — concise editorial layout */
+.atlas-framework-v2{margin-top:76px;padding-top:38px;border-top:1px solid rgba(255,255,255,.13)}
+.atlas-framework-v2 .atlas-method-head{margin-bottom:38px;align-items:center}
+.atlas-framework-v2 .atlas-method-kicker{letter-spacing:.2em;font-size:9px}
+.atlas-framework-v2 .atlas-method-head h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.035em;margin:11px 0 10px}
+.atlas-framework-v2 .atlas-method-intro{max-width:680px;font-size:13px;line-height:1.75;color:#c5b4ce}
+.atlas-framework-v2 .atlas-method-stamp{padding:13px 17px;border:1px solid rgba(0,255,133,.2);border-radius:14px;background:linear-gradient(145deg,rgba(0,255,133,.07),rgba(255,255,255,.015));justify-items:center;min-width:108px}
+.atlas-framework-v2 .atlas-method-stamp b{font:700 38px/1 Georgia,serif}
+.atlas-framework-v2 .atlas-method-stamp span{font-size:7px;white-space:nowrap}
+.atlas-framework-v2 .atlas-method-group{margin:0 0 36px}
+.atlas-framework-v2 .atlas-method-grouphead{gap:15px;margin-bottom:16px}
+.atlas-framework-v2 .atlas-method-grouphead>span{width:42px;height:42px;border-radius:13px;font-size:13px;background:rgba(0,255,133,.055)}
+.atlas-framework-v2 .atlas-method-grouphead h3{font:700 22px/1.2 Georgia,serif;letter-spacing:-.02em;margin:0 0 5px}
+.atlas-framework-v2 .atlas-method-grouphead p{font-size:11px;color:#a995b3}
+.atlas-framework-v2 .atlas-method-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.atlas-framework-v2 .atlas-method-grid>article{padding:17px 17px 18px;min-height:128px;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border-color:rgba(255,255,255,.085)}
+.atlas-framework-v2 .atlas-method-grid>article:before{width:1px;opacity:.55}
+.atlas-framework-v2 .atlas-method-index{font-size:8px;letter-spacing:.15em;color:#00e69a}
+.atlas-framework-v2 .atlas-method-grid h4{font:650 16px/1.25 Georgia,serif;margin:11px 0 7px}
+.atlas-framework-v2 .atlas-method-grid p{font-size:11px;line-height:1.65;color:#b9a9c2}
+.atlas-framework-v2 .atlas-method-caveat{grid-template-columns:125px 1fr;gap:13px;margin:24px 0 12px;padding:13px 15px;border-radius:11px;background:rgba(233,0,82,.035);border-color:rgba(233,0,82,.17)}
+.atlas-framework-v2 .atlas-method-caveat>b{font-size:8px;align-self:center}
+.atlas-framework-v2 .atlas-method-caveat p{font-size:10px;line-height:1.65}
+.atlas-framework-v2 .atlas-independent-note{font-size:9px;margin-top:17px}
+@media(max-width:760px){.atlas-framework-v2 .atlas-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-framework-v2 .atlas-method-grid>article{min-height:120px}}
+@media(max-width:520px){.atlas-framework-v2{margin-top:52px;padding-top:28px}.atlas-framework-v2 .atlas-method-head{align-items:flex-start;margin-bottom:28px}.atlas-framework-v2 .atlas-method-stamp{display:none}.atlas-framework-v2 .atlas-method-grid{grid-template-columns:1fr}.atlas-framework-v2 .atlas-method-grid>article{min-height:0;padding:15px}.atlas-framework-v2 .atlas-method-group{margin-bottom:29px}.atlas-framework-v2 .atlas-method-grouphead h3{font-size:19px}.atlas-framework-v2 .atlas-method-caveat{grid-template-columns:1fr;gap:5px}}
+
 </style>
 <style id="skyfx-style">
 .skyfx{display:grid;gap:13px;margin:0 0 18px;color:var(--ink)}.skyfx-top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 19px;border:1px solid rgba(0,240,160,.2);border-radius:16px;background:radial-gradient(ellipse at 5% 0%,rgba(0,240,160,.1),transparent 48%),linear-gradient(120deg,#101c27,#171027)}.skyfx-kicker{font-size:8px;letter-spacing:.17em;font-weight:900;color:#8ee9c2}.skyfx-top h4{font:700 clamp(20px,2.5vw,29px)/1.1 Georgia,serif;color:#fff;margin:7px 0}.skyfx-top p{font-size:11px;line-height:1.6;color:#aeb8ca;margin:0;max-width:670px}.skyfx-source{white-space:nowrap;border:1px solid #00e6a044;background:#00e6a00c;border-radius:99px;padding:9px 11px;color:#a4f4d3;font-size:8px;font-weight:900;letter-spacing:.1em}.skyfx-source i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#00e6a0;box-shadow:0 0 9px #00e6a0;margin-right:6px}.skyfx-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:11px 13px;background:var(--card);border:1px solid var(--line);border-radius:13px}.skyfx-controls label{display:grid;gap:6px;font-size:8px;font-weight:900;letter-spacing:.12em;color:var(--mut)}.skyfx-controls select{min-width:180px;background:#151021;color:#fff;border:1px solid #ffffff22;border-radius:8px;padding:9px 11px;font:inherit;font-size:10px}.skyfx-count{margin-left:auto;font-size:9px;color:var(--mut);font-weight:800;letter-spacing:.08em;padding:9px 0}.skyfx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.skyfx-kpi{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--card);position:relative;overflow:hidden}.skyfx-kpi:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--kcol)}.skyfx-kpi.day{--kcol:#40d99b}.skyfx-kpi.twi{--kcol:#e8ad54}.skyfx-kpi.night{--kcol:#a78bfa}.skyfx-kpi span{display:block;font-size:8px;letter-spacing:.13em;font-weight:900;color:var(--mut)}.skyfx-kpi b{display:block;font-size:30px;line-height:1.2;margin:5px 0;color:#fff;font-variant-numeric:tabular-nums}.skyfx-kpi small{font-size:9px;color:var(--mut)}.skyfx-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr);gap:11px;align-items:stretch}.skyfx-list-card,.skyfx-inspector{border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden;min-width:0}.skyfx-list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.skyfx-list-head div{display:grid;gap:4px}.skyfx-list-head span{font-size:8px;color:var(--mut);font-weight:900;letter-spacing:.13em}.skyfx-list-head b{font-size:10px;color:var(--ink);letter-spacing:.07em}.skyfx-list{max-height:410px;overflow:auto}.skyfx-row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;padding:10px 13px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:inherit}.skyfx-row:hover,.skyfx-row.active{background:rgba(167,139,250,.09)}.skyfx-row-main{display:grid;gap:5px;min-width:0}.skyfx-teams{font-size:11px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skyfx-meta{font-size:9px;color:var(--mut)}.skyfx-status{font-size:8px;font-weight:900;letter-spacing:.06em;border-radius:99px;padding:6px 8px;white-space:nowrap}.skyfx-status.day{color:#8df0bf;background:#40d99b18}.skyfx-status.twilight{color:#f2c47d;background:#e8ad5418}.skyfx-status.night{color:#c6b4ff;background:#a78bfa1b}.skyfx-inspector{padding:15px;background:radial-gradient(ellipse at 100% 0%,rgba(167,139,250,.13),transparent 60%),var(--card)}.skyfx-inspector h5{font:700 21px Georgia,serif;color:#fff;margin:11px 0 5px}.skyfx-inspector p{font-size:10px;line-height:1.6;color:var(--mut);margin:5px 0}.skyfx-inspector .skyfx-condition{font-size:23px;font-weight:900;margin:8px 0;color:#fff}.skyfx-inspector .skyfx-solar{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:13px}.skyfx-inspector .skyfx-solar div{padding:9px;border-radius:9px;background:#ffffff08;border:1px solid #ffffff12}.skyfx-inspector .skyfx-solar span{display:block;font-size:8px;color:var(--mut);letter-spacing:.1em}.skyfx-inspector .skyfx-solar b{display:block;font-size:13px;color:#fff;margin-top:4px}.skyfx-empty{font-size:11px;line-height:1.6;color:var(--mut);margin-top:14px}.skyfx-note{font-size:9px;line-height:1.55;color:var(--mut);margin:0;padding:0 3px}.skyx-toolbar,.skyx-summary,.skyx-main-grid{display:none!important}
@@ -682,18 +751,52 @@ WHERE ST_DWithin(geom::geography,
 <p class="wi-note" data-ar="نموذج السيناريو: يعاد توزيع وجهات الرحلات الـ19 خارج الأرض بين جولات النادي الأصلية خارج ملعبه فقط. تظل الفرق والملاعب ونمط اللعب داخل/خارج الأرض وإجمالي المسافة بخط مستقيم ثابتة. هذه محاكاة افتراضية على مستوى النادي وليست جدولًا بديلًا صالحًا للدوري كله. ضغط الثلاث جولات هو مجموع مسافات الرحلات في كل نافذة متحركة من ثلاث جولات؛ وهو مؤشر لتركيز السفر في الجدول، وليس تنبؤًا بالإرهاق أو الأداء. يستخدم وضعا التوازن والضغط خوارزمية تبديل تدريجية حتمية؛ وهما سيناريوهان استكشافيان وليسا إثباتًا لأفضل جدول ممكن عالميًا." id="wi-method">Scenario model: the club’s 19 away destinations are reassigned only among its existing away-gameweek slots. All opponents, venues, home/away pattern and total straight-line away distance remain fixed. This is a club-level counterfactual, not a feasible full-league fixture reschedule. Three-gameweek pressure is the sum of away-trip distances in each rolling three-gameweek window; it is a scheduling concentration indicator, not a fatigue or performance prediction. The balanced and pressure modes use a deterministic pair-swap heuristic; they are useful scenarios, not proof of a globally optimal schedule.</p>
 </div>
 </div>
-<div class="wrap method"><h2 data-ar="كيف نحسب؟">How it is calculated</h2>
-<div class="mgrid">
-<div><h4 data-ar="المسافات">Distances</h4><p data-ar="مسافة بخط مستقيم على سطح الأرض بين إحداثيات الملاعب. في PostGIS يخرج نفس الرقم من ST_Distance على نوع geography.">Straight-line distance over the Earth's surface between stadium coordinates. In PostGIS the same number comes from ST_Distance on the geography type.</p></div>
-<div><h4 data-ar="المناطق">Territories</h4><p data-ar="كل نقطة في إنجلترا تنتمي لأقرب ملعب إليها: مخطط فورونوي مقصوص على حدود إنجلترا. في PostGIS: ST_VoronoiPolygons.">Every point in England belongs to its nearest stadium: a Voronoi diagram clipped to a hand-traced outline of England. In PostGIS: ST_VoronoiPolygons.</p></div>
-<div><h4 data-ar="الشمس والضوء">Sun and light</h4><p data-ar="موضع الشمس بخوارزمية شمسية بدقة نحو نصف درجة، مع تغيير الساعة في بريطانيا. «كشافات» تعني أن الشمس تحت الأفق وقت الانطلاق.">The sun's position comes from a solar algorithm accurate to about half a degree, with UK clock changes. "Floodlights" means the sun is below the horizon at kick-off.</p></div>
-<div><h4 data-ar="الجدول والنتائج">Fixtures and results</h4><p data-ar="الجولة والموعد والنتيجة حسب القائمة المنشورة لموسم 2026/27. اثنتا عشرة مباراة اكتملت بالاستنتاج، وقد تتحرك المواعيد باختيارات البث.">Gameweek, date, kick-off and score follow the published 2026/27 list. Twelve matches were completed by elimination, and kick-offs can move with broadcast picks.</p></div>
-<div><h4 data-ar="الحدود">Limits</h4><p data-ar="إحداثيات الملاعب وحدود إنجلترا تقريبية. تحليل المسافة والنتائج عينته صغيرة ويُظهر ارتباطًا لا سببًا.">Stadium coordinates and the England outline are approximate. The Travel Effect compares completed away journeys with match outcomes. It shows association, not cause.</p></div>
-<div><h4 data-ar="النطاقات السكانية">Population catchments</h4><p data-ar="تُوزَّع تقديرات السكان على مناطق التعداد السكانية في إنجلترا، ثم يُسنَد كل مركز سكاني إلى أقرب ملعب. تعتمد الأرقام الدقيقة على بيانات ONS وملف population.json؛ وفي PostGIS تُنفَّذ العملية مكانيًا باستخدام نقاط المراكز السكانية ومناطق الأندية.">Population estimates are attached to England's Lower Layer Super Output Areas, then each population-weighted centroid is assigned to its nearest stadium. Exact figures depend on ONS data and population.json; the equivalent spatial workflow is implemented in PostGIS.</p></div>
-<div><h4 data-ar="رحلات الطرق">Road journeys</h4><p data-ar="تُحسب أزمنة القيادة من شبكة الطرق عبر مصفوفة OSRM المحفوظة في travel.json. إذا لم يتوفر الملف، يستخدم الأطلس تقديرًا تقريبيًا من المسافة؛ لذلك لا يُعرض هذا التقدير على أنه زمن طريق فعلي.">Driving times use an OSRM road-network matrix stored in travel.json. If that file is unavailable, the atlas falls back to an indicative estimate based on distance; the estimate is not presented as an actual routed journey.</p></div>
-<div><h4 data-ar="مؤشر العبء التنافسي المكاني">Spatial competitive burden index</h4><p data-ar="يجمع SCBI أربعة مكونات مُقاسة على مستوى الأندية: إجمالي مسافات السفر، والتعرض للرحلات الطويلة، وأزواج جولات الخارج المتتالية، وساعات القيادة. تُحوَّل المكونات إلى درجات مئينية للمقارنة؛ ويتطلب احتساب زمن القيادة مصفوفة طرق فعلية، ولا يمثل المؤشر حكمًا نهائيًا على العدالة.">SCBI combines four club-level components: total away distance, long-trip exposure, consecutive away-round pairs and driving hours. Components are converted to percentile scores for comparison. The driving-time component requires a real routed matrix, and the index is not a definitive fairness verdict.</p></div></div>
-<p class="note" data-ar="مشروع مستقل، وليس تابعًا للدوري الإنجليزي الممتاز ولا مدعومًا منه.">An independent project, not affiliated with or endorsed by the Premier League.</p></div>
-<footer>Spatial Football Analytics</footer>
+<section class="wrap method atlas-method atlas-framework-v2" aria-labelledby="atlas-method-title">
+ <div class="atlas-method-head">
+  <div>
+   <span class="atlas-method-kicker">ATLAS FRAMEWORK / 2026–27</span>
+   <h2 id="atlas-method-title" data-ar="إطار عمل الأطلس">The Atlas Framework</h2>
+   <p class="atlas-method-intro" data-ar="رؤية مترابطة لكرة القدم من خلال الجغرافيا والسكان والحركة والزمن.">One league. Eleven spatial methods. A connected view of football through geography, people, movement and time.</p>
+  </div>
+  <div class="atlas-method-stamp"><b>11</b><span data-ar="منهجية مكانية">SPATIAL METHODS</span></div>
+ </div>
+ <div class="atlas-method-group">
+  <div class="atlas-method-grouphead"><span>01</span><div><h3 data-ar="الأساس المكاني">The Spatial Foundation</h3><p data-ar="رسم الخريطة الجغرافية للدوري.">Mapping the geography of the league.</p></div></div>
+  <div class="mgrid atlas-method-grid">
+   <article><span class="atlas-method-index">01 / DISTANCE</span><h4 data-ar="المسافة الجغرافية">Geographic Distance</h4><p data-ar="المسافة الفعلية بخط مستقيم بين الملاعب.">The real-world distance between every stadium.</p></article>
+   <article><span class="atlas-method-index">02 / VORONOI</span><h4 data-ar="مناطق الملاعب">Stadium Territories</h4><p data-ar="تحديد النطاق الجغرافي الأقرب لكل ملعب باستخدام هندسة فورونوي.">Mapping each ground’s nearest geographic territory using Voronoi geometry.</p></article>
+   <article><span class="atlas-method-index">03 / CONTESTED EDGES</span><h4 data-ar="مناطق التماس">Contested Ground</h4><p data-ar="كشف المناطق التي تلتقي عندها حدود الأندية المتجاورة.">Revealing where neighbouring stadium territories meet.</p></article>
+  </div>
+ </div>
+ <div class="atlas-method-group">
+  <div class="atlas-method-grouphead"><span>02</span><div><h3 data-ar="السكان ويوم المباراة">People &amp; Matchday</h3><p data-ar="استكشاف العلاقة بين السكان والمكان والزمن.">Exploring the relationship between population, place and time.</p></div></div>
+  <div class="mgrid atlas-method-grid">
+   <article><span class="atlas-method-index">04 / POPULATION</span><h4 data-ar="جغرافيا السكان">Population Geography</h4><p data-ar="قياس السكان ضمن النطاق الجغرافي لكل نادٍ.">Measuring the population within each club’s geographic reach.</p></article>
+   <article><span class="atlas-method-index">05 / MATCHDAY SKY</span><h4 data-ar="سماء يوم المباراة">Matchday Sky</h4><p data-ar="استكشاف ضوء النهار والغروب وظروف الإضاءة وقت انطلاق المباراة.">Exploring daylight, sunset and floodlight conditions at kick-off.</p></article>
+   <article><span class="atlas-method-index">06 / FIXTURE DATA</span><h4 data-ar="جغرافيا المباريات">Fixture Geography</h4><p data-ar="ربط جدول الموسم ومواقع المباريات ونتائجها.">Connecting the season calendar, match locations and results.</p></article>
+  </div>
+ </div>
+ <div class="atlas-method-group">
+  <div class="atlas-method-grouphead"><span>03</span><div><h3 data-ar="السفر والعبء التنافسي">Travel &amp; Competitive Burden</h3><p data-ar="فهم كيف تشكّل المسافات جغرافيا الموسم.">Understanding how distance shapes the season.</p></div></div>
+  <div class="mgrid atlas-method-grid">
+   <article><span class="atlas-method-index">07 / ROAD NETWORK</span><h4 data-ar="رحلات الطرق">Road Journeys</h4><p data-ar="قياس أزمنة السفر وتتبع المركز الجغرافي الأسبوعي للدوري.">Measuring travel time and tracking the league’s weekly geographic centre.</p></article>
+   <article><span class="atlas-method-index">08 / TRAVEL EFFECT</span><h4 data-ar="أثر السفر">Travel Effect</h4><p data-ar="استكشاف العلاقة بين رحلات خارج الأرض ونتائج المباريات.">Exploring the relationship between away travel and match outcomes.</p></article>
+   <article><span class="atlas-method-index">09 / SCBI</span><h4 data-ar="العبء التنافسي المكاني">Spatial Competitive Burden</h4><p data-ar="مقارنة الأندية من خلال أعباء السفر المتراكمة خارج الأرض.">Comparing clubs through their accumulated away-travel demands.</p></article>
+   <article><span class="atlas-method-index">10 / WHAT IF</span><h4 data-ar="ماذا لو؟">What If?</h4><p data-ar="اختبار جداول بديلة لرحلات الخارج وقياس أثرها الجغرافي.">Testing alternative away schedules and their geographic impact.</p></article>
+   <article><span class="atlas-method-index">11 / GEOGRAPHY OF RECOVERY</span><h4 data-ar="جغرافيا التعافي">Geography of Recovery</h4><p data-ar="تحديد الانتقالات المكانية الصعبة بين مواقع المباريات ومواعيد انطلاقها.">Identifying demanding transitions between match locations and kick-off times.</p></article>
+  </div>
+ </div>
+ <div class="atlas-method-caveat"><b data-ar="حدود النموذج">MODEL CONTEXT</b><p data-ar="يعرض الأطلس أنماطًا وعلاقات جغرافية مبنية على البيانات المتاحة؛ ولا يقيس ولاء الجماهير أو الإرهاق الفعلي، ولا يثبت أن السفر يسبب نتائج المباريات.">The Atlas describes geographic patterns and modelled relationships — not supporter behaviour, actual fatigue or sporting causation.</p></div>
+ <p class="atlas-independent-note" data-ar="Premier League Atlas مشروع تحليلي مستقل، وليس تابعًا للدوري الإنجليزي الممتاز أو معتمدًا منه.">Premier League Atlas is an independent analytical project and is not affiliated with or endorsed by the Premier League.</p>
+</section>
+<footer class="atlas-signature" aria-label="Project credits">
+ <div class="atlas-signature-inner">
+  <h2>PREMIER LEAGUE <em>ATLAS</em></h2>
+  <p class="atlas-signature-copy" data-ar="جغرافيا كرة القدم.">The geography of football.</p>
+  <div class="atlas-copyright"><span>© 2026 Ahmed Bahaa. <b>All rights reserved.</b></span></div>
+  <small class="atlas-footer-meta">Spatial Football Analytics · Independent Project</small>
+ </div>
+</footer>
 <div aria-labelledby="mt" aria-modal="true" class="modal" id="modal" role="dialog"><div class="mbox"><h3 data-ar="لمن تشجع؟" id="mt">Who do you support?</h3><p data-ar="اختر ناديك لنعرض لك مباراتك القادمة ورحلة جماهيرك وضوء الشمس عند الانطلاق.">Pick your club and we will show your next match, your fans' journey and the light at kick-off.</p><div class="cg" id="cg"></div><button class="ghost" data-ar="تخطّي" id="mSkip">Skip</button></div></div>
 <script>
 let LANG='en';try{LANG=localStorage.getItem('lang')||(/^ar/i.test(navigator.language||'')?'ar':'en')}catch(e){}
