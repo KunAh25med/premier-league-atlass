@@ -1238,8 +1238,25 @@ return {svg,pts};}
 function pathCurve(a,b,i){const dx=b.x-a.x,dy=b.y-a.y,curve=.18+((i%5)*.025);return `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${((a.x+b.x)/2-dy*curve).toFixed(1)} ${((a.y+b.y)/2+dx*curve).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`}
 let atiSelected=0,atiActiveRoute=null,atiMode='lens',atiReplayTimer=null,atiReplayIndex=0,atiView={x:0,y:0,w:760,h:520};
 function atiMedian(values){const a=values.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return 0;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
-function atiRouteClass(clubIndex,homeIndex,km){const comparison=atiMedian(K.map((_,i)=>D[i]?.[homeIndex]).filter(Number.isFinite));return km>comparison+1?'high':km<comparison-1?'low':'neutral'}
-function atiSelectClub(i){atiStopReplay();atiSelected=i;atiActiveRoute=null;const sel=$('ati-club-select');if(sel)sel.value=String(i);drawAwayInequality()}
+function atiDestinationMedian(clubIndex, homeIndex) {
+  const comparison = K
+    .map((_, i) => i)
+    .filter(i => i !== clubIndex && i !== homeIndex)
+    .map(i => D[i]?.[homeIndex])
+    .filter(Number.isFinite);
+
+  return atiMedian(comparison);
+}
+
+function atiRouteClass(clubIndex, homeIndex, km) {
+  const comparison = atiDestinationMedian(clubIndex, homeIndex);
+
+  return km > comparison + 1
+    ? 'high'
+    : km < comparison - 1
+      ? 'low'
+      : 'neutral';
+}function atiSelectClub(i){atiStopReplay();atiSelected=i;atiActiveRoute=null;const sel=$('ati-club-select');if(sel)sel.value=String(i);drawAwayInequality()}
 function atiBuildMap(data){const m=mapBase('ati-map');if(!m)return;const svg=m.svg;svg.setAttribute('viewBox',`${atiView.x} ${atiView.y} ${atiView.w} ${atiView.h}`);svg.innerHTML=svg.innerHTML.replace('</defs>','<filter id="ati-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>');
  const selected=data.rows.find(x=>x.i===atiSelected)||data.rows[0];let routes='';
  if(atiMode==='field'){
@@ -1262,7 +1279,7 @@ function atiReplay(){atiStopReplay();atiMode='club';atiSetMode('club');const r=a
 function drawAwayInequality(){const data=awayTravelStats();if(!data.rows.length)return;const r=data.rows.find(x=>x.i===atiSelected)||data.rows[0],rank=data.rows.findIndex(x=>x.i===r.i),leagueMedian=atiMedian(data.rows.map(x=>x.total)),gap=r.total-leagueMedian,above=r.trips.filter(t=>atiRouteClass(r.i,t.home,t.km)==='high').length,below=r.trips.filter(t=>atiRouteClass(r.i,t.home,t.km)==='low').length;
  $('ati-total').textContent=Math.round(data.total).toLocaleString('en-GB')+' km';const select=$('ati-club-select');if(select&&select.options.length!==K.length){select.innerHTML=K.map((k,i)=>`<option value="${i}">${k[1]}</option>`).join('')}if(select)select.value=String(atiSelected);
  atiBuildMap(data);
- const direction=gap>0?'above':gap<0?'below':'at';const activeTrip=atiActiveRoute==null?null:r.trips.find(t=>t.home===atiActiveRoute),destinationMedian=activeTrip?atiMedian(K.map((_,i)=>D[i]?.[activeTrip.home]).filter(Number.isFinite)):0,routeGap=activeTrip?activeTrip.km-destinationMedian:0;
+ const direction=gap>0?'above':gap<0?'below':'at';const activeTrip=atiActiveRoute==null?null:r.trips.find(t=>t.home===atiActiveRoute),destinationMedian=activeTrip?atiDestinationMedian(r.i,activeTrip.home):0,routeGap=activeTrip?activeTrip.km-destinationMedian:0;
  $('ati-focus').innerHTML=`<span class="ati-discovery-kicker">SPATIAL DISCOVERY · ${rank+1} / 20 BY AWAY DISTANCE</span><h4>${activeTrip?'Selected corridor':r.club}</h4><p class="ati-finding">${activeTrip?`${r.club} → ${K[activeTrip.home][1]}: <b>${activeTrip.km.toFixed(1)} km</b>. This is <b>${Math.abs(routeGap).toFixed(1)} km ${routeGap>1?'longer':routeGap< -1?'shorter':'close to'} than the league median</b> for journeys to this same destination.`:`${r.club} carries <b>${Math.abs(gap).toFixed(0)} km ${direction} the league median</b> for total away distance. Its home location creates ${above} longer-than-median corridors and ${below} shorter-than-median corridors across the 19 away destinations.`}</p><div class="ati-gap"><span>${Math.round(r.total).toLocaleString('en-GB')} km · club total</span><span>${Math.round(leagueMedian).toLocaleString('en-GB')} km · league median</span><span>${activeTrip?Math.round(destinationMedian*10)/10+' km · destination median':r.trips.length+' away destinations'}</span></div>`;
  $('ati-map-status').textContent=`${r.code.toUpperCase()} SELECTED · ${atiMode==='lens'?'DESTINATION-BY-DESTINATION INEQUALITY LENS':atiMode==='field'?'ALL 380 AWAY JOURNEYS':'19 AWAY JOURNEYS'}`;
  $('ati-note').textContent='The crimson/green comparison is calculated separately for each away destination: selected-club distance versus the median distance from all 20 club locations to that same stadium. All distances are straight-line estimates.';
